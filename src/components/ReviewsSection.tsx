@@ -75,7 +75,7 @@ export function ReviewsSection() {
   const thirdColumn = allReviews.slice(6, 9);
 
   return (
-    <section id="reviews" className="py-20 md:py-28 bg-[#FDFBF7] relative overflow-hidden">
+    <section id="reviews" className="py-20 md:py-28 bg-[#F6F1E7] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
         <motion.div
@@ -86,21 +86,36 @@ export function ReviewsSection() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
           <div>
-            <div className="text-xs uppercase tracking-widest text-[#BC5A36] font-semibold mb-2">
+            <div className="text-xs uppercase tracking-[0.14em] text-[#C68E47] font-semibold mb-2">
               Guest Impressions
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21130D]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1D241E]">
               Loved by coffee purists and creative wanderers.
             </h2>
-            <div className="flex items-center gap-3 mt-3 text-sm text-[#3D261C]">
-              <div className="flex text-[#C88D4A]">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-current" />
+
+            {/* Overlapping Circular Guest Avatar Row + Rating */}
+            <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-[#686459]">
+              <div className="flex -space-x-2.5">
+                {allReviews.slice(0, 5).map((r) => (
+                  <img
+                    key={r.name}
+                    src={r.image}
+                    alt={r.name}
+                    referrerPolicy="no-referrer"
+                    className="w-8 h-8 rounded-full object-cover border-2 border-[#F6F1E7]"
+                  />
                 ))}
               </div>
-              <span className="font-bold text-[#21130D]">4.9 out of 5.0</span>
-              <span aria-hidden="true" className="text-stone-300">·</span>
-              <span className="text-stone-500">Based on 620+ verified Google Reviews</span>
+              <div className="flex items-center gap-2">
+                <div className="flex text-[#C68E47]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-4 h-4 fill-current" />
+                  ))}
+                </div>
+                <span className="font-bold text-[#1D241E]">4.9 out of 5.0</span>
+                <span aria-hidden="true" className="text-[#E6DEC8]">·</span>
+                <span>620+ verified Google Reviews</span>
+              </div>
             </div>
           </div>
 
@@ -108,10 +123,10 @@ export function ReviewsSection() {
             href={siteConfig.socials.googleReview}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 self-start md:self-end px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#21130D] hover:bg-[#BC5A36] rounded-xs transition-colors duration-200 shadow-xs shrink-0"
+            className="inline-flex items-center gap-2 self-start md:self-end px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white bg-[#223826] hover:bg-[#18291B] rounded-full transition-colors duration-200 shadow-xs shrink-0"
           >
             <span>Review Us on Google</span>
-            <ArrowUpRight className="w-4 h-4" />
+            <ArrowUpRight className="w-4 h-4 text-[#E5B778]" />
           </a>
         </motion.div>
 
@@ -124,7 +139,7 @@ export function ReviewsSection() {
           </div>
 
           {/* Quiet bottom footnote */}
-          <div className="mt-8 text-center text-xs text-stone-500">
+          <div className="mt-8 text-center text-xs text-[#686459]">
             Reviews stream continuously · Hover over any guest card to pause
           </div>
         </div>

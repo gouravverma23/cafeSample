@@ -53,32 +53,32 @@ export function GallerySection() {
   ];
 
   return (
-    <section id="gallery" className="py-20 md:py-28 bg-[#F8F5EE] border-t border-stone-200/70 overflow-hidden">
+    <section id="gallery" className="py-20 md:py-28 bg-[#EFE9DC]/65 border-t border-[#E6DEC8] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Header & Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="text-xs uppercase tracking-widest text-[#BC5A36] font-semibold mb-2">
+            <div className="text-xs uppercase tracking-[0.14em] text-[#C68E47] font-semibold mb-2">
               Atmosphere & Space
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21130D]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1D241E]">
               Moments at {siteConfig.name}.
             </h2>
-            <p className="text-stone-600 text-sm sm:text-base mt-2 max-w-lg">
-              Designed with warm terracotta textures, acoustic damping for quiet conversation, and sunlight that moves across oak tables.
+            <p className="text-[#686459] text-sm sm:text-base mt-2 max-w-lg">
+              Designed with warm natural textures, acoustic calm for quiet conversation, and sunlight across oak tables.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 self-start md:self-end">
+          <div className="flex flex-wrap items-center gap-3 self-start md:self-end">
             {/* View Mode Toggle */}
-            <div className="flex items-center gap-1 p-1 bg-[#ECE5DC] rounded-xs border border-stone-300/80">
+            <div className="flex items-center gap-1 p-1 bg-[#FFFDF9] rounded-full border border-[#E6DEC8] shadow-2xs">
               <button
                 type="button"
                 onClick={() => setViewMode('spiral')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors ${
                   viewMode === 'spiral'
-                    ? 'bg-[#21130D] text-white shadow-xs'
-                    : 'text-[#3D261C] hover:text-[#21130D]'
+                    ? 'bg-[#223826] text-white shadow-xs'
+                    : 'text-[#1D241E] hover:bg-[#EFE9DC]'
                 }`}
               >
                 <Compass className="w-3.5 h-3.5" />
@@ -87,14 +87,14 @@ export function GallerySection() {
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-colors ${
                   viewMode === 'grid'
-                    ? 'bg-[#21130D] text-white shadow-xs'
-                    : 'text-[#3D261C] hover:text-[#21130D]'
+                    ? 'bg-[#223826] text-white shadow-xs'
+                    : 'text-[#1D241E] hover:bg-[#EFE9DC]'
                 }`}
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Gallery Grid</span>
+                <span>Grid View</span>
               </button>
             </div>
 
@@ -102,7 +102,7 @@ export function GallerySection() {
               href={siteConfig.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#21130D] bg-[#ECE5DC] hover:bg-[#BC5A36] hover:text-white rounded-xs transition-colors duration-200"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-[#223826] bg-[#FFFDF9] border border-[#E6DEC8] hover:bg-[#223826] hover:text-white rounded-full transition-colors duration-200"
             >
               <Instagram className="w-4 h-4" />
               <span>Instagram</span>
@@ -115,17 +115,17 @@ export function GallerySection() {
         {viewMode === 'spiral' && (
           <div className="relative overflow-hidden py-4">
             {/* Subtle top indicator */}
-            <div className="flex items-center justify-between mb-4 px-2 text-xs text-[#6B554B]">
+            <div className="flex items-center justify-between mb-4 px-2 text-xs text-[#686459]">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#BC5A36] animate-pulse" />
-                <span className="uppercase tracking-widest text-[11px] font-semibold text-[#BC5A36]">
+                <span className="w-2 h-2 rounded-full bg-[#C68E47] animate-pulse" />
+                <span className="uppercase tracking-[0.12em] text-[11px] font-semibold text-[#223826]">
                   Continuous 3D Helix · Revolving Automatically
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className="text-[#BC5A36] hover:text-[#9E4524] hover:underline font-medium text-xs hidden sm:inline"
+                className="text-[#223826] hover:text-[#C68E47] hover:underline font-medium text-xs hidden sm:inline"
               >
                 Switch to standard grid view →
               </button>
@@ -153,12 +153,12 @@ export function GallerySection() {
 
         {/* Static / Standard Gallery Grid View */}
         {viewMode === 'grid' && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-300">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {siteConfig.gallery.map((item) => (
               <div
                 key={item.id}
                 onClick={() => setSelectedPhoto(item)}
-                className="group relative aspect-[4/3] rounded-xs overflow-hidden cursor-pointer bg-stone-200 shadow-xs hover:shadow-md transition-all duration-300"
+                className="group relative aspect-[4/3] rounded-3xl overflow-hidden cursor-pointer bg-[#FFFDF9] border border-[#E6DEC8] shadow-xs hover:shadow-md transition-all duration-300"
               >
                 <ImageWithFallback
                   src={item.image}
@@ -168,7 +168,7 @@ export function GallerySection() {
                 />
 
                 {/* Hover overlay with title & caption */}
-                <div className="absolute inset-0 bg-[#21130D]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-between text-white">
+                <div className="absolute inset-0 bg-[#1D241E]/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-6 flex flex-col justify-between text-white">
                   <div className="self-end">
                     <span className="p-2 bg-white/20 rounded-full inline-block backdrop-blur-xs">
                       <Maximize2 className="w-4 h-4" />
@@ -187,18 +187,18 @@ export function GallerySection() {
 
       {/* Lightbox Modal */}
       {selectedPhoto && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#21130D]/90 backdrop-blur-sm animate-in fade-in duration-200"
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1D241E]/85 backdrop-blur-sm"
           onClick={() => setSelectedPhoto(null)}
         >
-          <div 
-            className="relative max-w-4xl w-full bg-[#FDFBF7] rounded-sm overflow-hidden shadow-2xl"
+          <div
+            className="relative max-w-4xl w-full bg-[#FFFDF9] rounded-3xl overflow-hidden shadow-2xl border border-[#E6DEC8]"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setSelectedPhoto(null)}
-              className="absolute top-4 right-4 z-10 p-2 bg-white/90 text-[#21130D] rounded-full hover:bg-white shadow"
+              className="absolute top-4 right-4 z-10 p-2 bg-[#FFFDF9]/90 text-[#1D241E] rounded-full hover:bg-white shadow"
               aria-label="Close photo"
             >
               <X className="w-5 h-5" />
@@ -211,16 +211,16 @@ export function GallerySection() {
                 className="max-h-[75vh] w-auto object-contain"
               />
             </div>
-            <div className="p-6 bg-[#FDFBF7] flex justify-between items-center">
+            <div className="p-6 bg-[#FFFDF9] flex justify-between items-center gap-4">
               <div>
-                <h3 className="font-serif text-xl font-bold text-[#21130D]">{selectedPhoto.title}</h3>
-                <p className="text-stone-600 text-xs sm:text-sm mt-1">{selectedPhoto.caption}</p>
+                <h3 className="font-serif text-xl font-bold text-[#1D241E]">{selectedPhoto.title}</h3>
+                <p className="text-[#686459] text-xs sm:text-sm mt-1">{selectedPhoto.caption}</p>
               </div>
               <a
                 href={siteConfig.socials.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold text-[#BC5A36] hover:underline flex items-center gap-1 shrink-0"
+                className="text-xs font-semibold text-[#223826] hover:text-[#C68E47] hover:underline flex items-center gap-1 shrink-0"
               >
                 <span>View on Instagram</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

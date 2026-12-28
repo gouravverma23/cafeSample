@@ -113,17 +113,17 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-            className="relative z-10 w-full max-w-md h-full bg-[#FDFBF7] text-[#21130D] shadow-2xl border-l border-stone-200 flex flex-col"
+            className="relative z-10 w-full max-w-md h-full bg-[#F6F1E7] text-[#1D241E] shadow-2xl border-l border-[#E6DEC8] flex flex-col"
           >
             {/* Header */}
-            <div className="px-6 py-5 border-b border-stone-200 flex items-center justify-between bg-[#F8F5EE]">
+            <div className="px-6 py-5 border-b border-[#E6DEC8] flex items-center justify-between bg-[#EFE9DC]">
               <div className="flex items-center gap-2.5">
-                <ShoppingBag className="w-5 h-5 text-[#BC5A36]" />
+                <ShoppingBag className="w-5 h-5 text-[#223826]" />
                 <div>
-                  <h2 className="font-serif text-xl font-bold leading-none">
+                  <h2 className="font-serif text-xl font-bold leading-none text-[#1D241E]">
                     Your Order
                   </h2>
-                  <p className="text-xs text-[#6B554B] mt-1 tabular-nums">
+                  <p className="text-xs text-[#686459] mt-1 tabular-nums">
                     {totalItems} {totalItems === 1 ? 'item' : 'items'} selected
                   </p>
                 </div>
@@ -132,7 +132,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close cart"
-                className="p-2 text-stone-500 hover:text-[#21130D] hover:bg-stone-200/60 rounded-xs transition-colors"
+                className="p-2 text-[#686459] hover:text-[#1D241E] hover:bg-[#E6DEC8]/70 rounded-full transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -142,19 +142,19 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
               {entries.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                  <div className="w-16 h-16 rounded-full bg-[#ECE5DC] flex items-center justify-center mb-4">
-                    <ShoppingBag className="w-7 h-7 text-[#BC5A36]/70" strokeWidth={1.5} />
+                  <div className="w-16 h-16 rounded-full bg-[#EFE9DC] flex items-center justify-center mb-4">
+                    <ShoppingBag className="w-7 h-7 text-[#223826]/70" strokeWidth={1.5} />
                   </div>
-                  <h3 className="font-serif text-lg font-bold text-[#21130D] mb-1">
+                  <h3 className="font-serif text-lg font-bold text-[#1D241E] mb-1">
                     Your cart is empty
                   </h3>
-                  <p className="text-xs text-[#6B554B] max-w-xs mb-6 leading-relaxed">
+                  <p className="text-xs text-[#686459] max-w-xs mb-6 leading-relaxed">
                     Browse our seasonal menu and add your favorite coffees, teas, or fresh pastries to send your order on WhatsApp.
                   </p>
                   <a
-                    href="#menu"
+                    href="#/menu"
                     onClick={closeCart}
-                    className="px-5 py-2.5 bg-[#21130D] text-white text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#BC5A36] transition-colors"
+                    className="px-6 py-2.5 bg-[#223826] text-white text-xs font-semibold uppercase tracking-wider rounded-full hover:bg-[#18291B] transition-colors"
                   >
                     Explore Menu
                   </a>
@@ -162,10 +162,13 @@ export function CartDrawer() {
               ) : (
                 <>
                   {/* Items List */}
-                  <div className="divide-y divide-stone-200/80">
+                  <div className="space-y-3">
                     {entries.map(({ item, quantity }) => (
-                      <div key={item.id} className="py-4 first:pt-0 flex gap-3.5 items-start">
-                        <div className="w-16 h-16 rounded-xs overflow-hidden bg-stone-100 shrink-0 border border-stone-200/70">
+                      <div
+                        key={item.id}
+                        className="p-3.5 rounded-2xl bg-[#FFFDF9] border border-[#E6DEC8] flex gap-3.5 items-start shadow-2xs"
+                      >
+                        <div className="w-16 h-16 rounded-xl overflow-hidden bg-[#EFE9DC] shrink-0">
                           <ImageWithFallback
                             src={item.image}
                             alt={item.name}
@@ -176,48 +179,48 @@ export function CartDrawer() {
 
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-serif text-sm font-bold text-[#21130D] leading-snug">
+                            <h4 className="font-serif text-sm font-bold text-[#1D241E] leading-snug">
                               {item.name}
                             </h4>
                             <button
                               type="button"
                               onClick={() => removeItem(item.id)}
                               aria-label={`Remove ${item.name}`}
-                              className="text-stone-400 hover:text-[#BC5A36] transition-colors p-0.5 shrink-0"
+                              className="text-[#686459]/70 hover:text-[#C68E47] transition-colors p-0.5 shrink-0"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>
                           </div>
 
-                          <div className="text-xs text-[#6B554B] mt-0.5 tabular-nums">
+                          <div className="text-xs text-[#686459] mt-0.5 tabular-nums">
                             ₹{item.price} each
                           </div>
 
                           <div className="mt-2.5 flex items-center justify-between">
                             {/* Quantity Stepper */}
-                            <div className="inline-flex items-center border border-stone-300 rounded-xs bg-white">
+                            <div className="inline-flex items-center border border-[#E6DEC8] rounded-full bg-[#F6F1E7] overflow-hidden">
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, quantity - 1)}
                                 aria-label={`Decrease quantity of ${item.name}`}
-                                className="w-7 h-7 flex items-center justify-center text-[#3D261C] hover:bg-[#F8F5EE] transition-colors"
+                                className="w-7 h-7 flex items-center justify-center text-[#223826] hover:bg-[#E6DEC8] transition-colors"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
-                              <span className="w-7 text-center text-xs font-semibold tabular-nums">
+                              <span className="w-6 text-center text-xs font-semibold tabular-nums">
                                 {quantity}
                               </span>
                               <button
                                 type="button"
                                 onClick={() => updateQuantity(item.id, quantity + 1)}
                                 aria-label={`Increase quantity of ${item.name}`}
-                                className="w-7 h-7 flex items-center justify-center text-[#3D261C] hover:bg-[#F8F5EE] transition-colors"
+                                className="w-7 h-7 flex items-center justify-center text-[#223826] hover:bg-[#E6DEC8] transition-colors"
                               >
                                 <Plus className="w-3 h-3" />
                               </button>
                             </div>
 
-                            <span className="font-serif text-sm font-bold text-[#21130D] tabular-nums">
+                            <span className="font-serif text-sm font-bold text-[#223826] tabular-nums">
                               ₹{item.price * quantity}
                             </span>
                           </div>
@@ -227,22 +230,22 @@ export function CartDrawer() {
                   </div>
 
                   {/* Order Details for WhatsApp Message */}
-                  <div className="pt-4 border-t border-stone-200 space-y-3.5">
-                    <div className="text-xs font-semibold uppercase tracking-wider text-[#6B554B]">
+                  <div className="pt-4 border-t border-[#E6DEC8] space-y-3">
+                    <div className="text-xs font-semibold uppercase tracking-wider text-[#686459]">
                       Order Details
                     </div>
 
                     {/* Order Type Segmented Control */}
-                    <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#ECE5DC]/80 rounded-xs">
+                    <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#EFE9DC] rounded-full">
                       {(['Takeaway', 'Dine-In', 'Delivery'] as OrderType[]).map((type) => (
                         <button
                           key={type}
                           type="button"
                           onClick={() => setOrderType(type)}
-                          className={`py-2 text-xs font-semibold rounded-xs transition-colors ${
+                          className={`py-2 text-xs font-semibold rounded-full transition-colors ${
                             orderType === type
-                              ? 'bg-[#21130D] text-white shadow-xs'
-                              : 'text-[#3D261C] hover:bg-stone-200/70'
+                              ? 'bg-[#223826] text-white shadow-xs'
+                              : 'text-[#1D241E] hover:bg-[#E6DEC8]/70'
                           }`}
                         >
                           {type}
@@ -255,7 +258,7 @@ export function CartDrawer() {
                       placeholder="Your name (optional)"
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#F8F5EE] border border-stone-300 rounded-xs focus:outline-none focus:border-[#BC5A36]"
+                      className="w-full px-4 py-2.5 text-xs bg-[#FFFDF9] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#223826]"
                     />
 
                     <input
@@ -263,7 +266,7 @@ export function CartDrawer() {
                       placeholder={detailPlaceholder}
                       value={detailNote}
                       onChange={(e) => setDetailNote(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#F8F5EE] border border-stone-300 rounded-xs focus:outline-none focus:border-[#BC5A36]"
+                      className="w-full px-4 py-2.5 text-xs bg-[#FFFDF9] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#223826]"
                     />
 
                     <textarea
@@ -271,7 +274,7 @@ export function CartDrawer() {
                       placeholder="Special instructions (e.g. oat milk, less sweet)"
                       value={instructions}
                       onChange={(e) => setInstructions(e.target.value)}
-                      className="w-full px-3.5 py-2.5 text-xs bg-[#F8F5EE] border border-stone-300 rounded-xs focus:outline-none focus:border-[#BC5A36] resize-none"
+                      className="w-full px-4 py-2.5 text-xs bg-[#FFFDF9] border border-[#E6DEC8] rounded-xl focus:outline-none focus:border-[#223826] resize-none"
                     />
                   </div>
                 </>
@@ -280,17 +283,17 @@ export function CartDrawer() {
 
             {/* Footer Summary & WhatsApp Checkout */}
             {entries.length > 0 && (
-              <div className="px-6 py-5 border-t border-stone-200 bg-[#F8F5EE] space-y-4">
+              <div className="px-6 py-5 border-t border-[#E6DEC8] bg-[#EFE9DC] space-y-3.5">
                 <div className="space-y-1">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-xs uppercase tracking-wider font-semibold text-[#6B554B]">
+                    <span className="text-xs uppercase tracking-wider font-semibold text-[#686459]">
                       Total ({totalItems} {totalItems === 1 ? 'item' : 'items'})
                     </span>
-                    <span className="font-serif text-2xl font-bold text-[#21130D] tabular-nums">
+                    <span className="font-serif text-2xl font-bold text-[#223826] tabular-nums">
                       ₹{subtotal}
                     </span>
                   </div>
-                  <p className="text-[11px] text-[#6B554B]">
+                  <p className="text-[11px] text-[#686459]">
                     Inclusive of all local taxes. You’ll confirm your order directly on WhatsApp.
                   </p>
                 </div>
@@ -298,7 +301,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={handleSendWhatsApp}
-                  className="w-full py-3.5 px-4 bg-[#21130D] hover:bg-[#BC5A36] text-white text-xs font-semibold uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-3.5 px-5 bg-[#223826] hover:bg-[#18291B] text-white text-xs font-semibold uppercase tracking-wider rounded-full transition-colors flex items-center justify-center gap-2 shadow-md"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>Send Order on WhatsApp</span>
@@ -307,7 +310,7 @@ export function CartDrawer() {
                 <button
                   type="button"
                   onClick={clearCart}
-                  className="w-full text-center text-[11px] font-medium text-[#6B554B] hover:text-[#BC5A36] transition-colors"
+                  className="w-full text-center text-[11px] font-medium text-[#686459] hover:text-[#223826] transition-colors"
                 >
                   Clear Cart
                 </button>

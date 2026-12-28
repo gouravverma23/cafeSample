@@ -4,27 +4,49 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --color-cream: #FDFBF7;
-  --color-cream-subtle: #F8F5EE;
-  --color-sand: #ECE5DC;
-  --color-sand-dark: #DDD4C6;
+  /* Botanical Café Palette (Post-Hero) */
+  --color-alabaster: #F6F1E7;
+  --color-parchment: #EFE9DC;
+  --color-card: #FFFDF9;
+  --color-sand-border: #E6DEC8;
+  --color-forest: #223826;
+  --color-forest-dark: #18291B;
+  --color-forest-footer: #1E3323;
+  --color-caramel: #C68E47;
+  --color-caramel-dark: #A97534;
+  --color-ink: #1D241E;
+  --color-ink-muted: #686459;
+
+  /* Legacy tokens retained for dark hero & compatibility */
+  --color-cream: #F6F1E7;
+  --color-cream-subtle: #EFE9DC;
+  --color-sand: #E6DEC8;
+  --color-sand-dark: #D6CCB6;
   --color-espresso: #21130D;
   --color-espresso-light: #3D261C;
-  --color-espresso-muted: #6B554B;
-  --color-terracotta: #BC5A36;
-  --color-terracotta-dark: #9E4524;
-  --color-terracotta-light: #E07D5A;
-  --color-caramel: #C88D4A;
+  --color-espresso-muted: #686459;
+  --color-terracotta: #223826;
+  --color-terracotta-dark: #18291B;
+  --color-terracotta-light: #C68E47;
 }
 
 @layer base {
   body {
-    background-color: #FDFBF7;
-    color: #21130D;
+    background-color: #F6F1E7;
+    color: #1D241E;
     font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, .font-serif {
     font-family: var(--font-serif);
   }
+}
+
+/* Subtle horizontal scrollbar hide utility for product strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

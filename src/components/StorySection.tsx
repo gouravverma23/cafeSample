@@ -18,14 +18,14 @@ export function StorySection() {
   ];
 
   return (
-    <section id="story" className="py-16 md:py-24 bg-[#FDFBF7]">
+    <section id="story" className="py-16 md:py-24 bg-[#F6F1E7]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Left Column: Visual Documentary */}
+          {/* Left Column: Visual Documentary (Parallax preserved) */}
           <div className="lg:col-span-5 relative">
             <div
               ref={imageContainerRef}
-              className="relative aspect-[4/5] rounded-xs overflow-hidden shadow-lg bg-stone-100"
+              className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-lg bg-[#EFE9DC] border border-[#E6DEC8]"
             >
               <motion.div
                 style={{ y: imageY }}
@@ -38,11 +38,11 @@ export function StorySection() {
                   className="w-full h-full object-cover"
                 />
               </motion.div>
-              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#21130D]/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-                <span className="text-[11px] uppercase tracking-widest text-[#E07D5A] font-semibold">
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#1D241E]/85 via-transparent to-transparent flex flex-col justify-end p-6 sm:p-7 text-white">
+                <span className="text-[11px] uppercase tracking-[0.14em] text-[#E5B778] font-semibold">
                   The Roaster's Craft
                 </span>
-                <span className="font-serif text-lg font-medium mt-0.5">
+                <span className="font-serif text-xl font-medium mt-1">
                   Small-batch drum roasted weekly
                 </span>
               </div>
@@ -51,29 +51,32 @@ export function StorySection() {
 
           {/* Right Column: Concise Editorial Story */}
           <div className="lg:col-span-7">
-            <div className="text-xs uppercase tracking-widest text-[#BC5A36] font-semibold mb-2">
+            <div className="text-xs uppercase tracking-[0.14em] text-[#C68E47] font-semibold mb-2">
               Our Philosophy
             </div>
             
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21130D] leading-tight mb-4 text-balance">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#1D241E] leading-tight mb-4 text-balance">
               Brewed with intention. Served with stillness.
             </h2>
 
-            <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
+            <p className="text-[#686459] text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
               {siteConfig.name} was conceived as an antidote to rush. We celebrate single-origin Indian Arabica, precision water chemistry, and the quiet ritual of slowing down.
             </p>
 
             {/* 3 Concise Pillars */}
-            <div className="grid sm:grid-cols-3 gap-6 pt-6 border-t border-stone-200">
+            <div className="grid sm:grid-cols-3 gap-4">
               {pillars.map((pillar) => (
-                <div key={pillar.num} className="space-y-1.5">
-                  <span className="font-serif text-sm font-bold text-[#BC5A36] tabular-nums">
-                    {pillar.num}.
+                <div
+                  key={pillar.num}
+                  className="bg-[#FFFDF9] border border-[#E6DEC8] rounded-2xl p-5 space-y-2.5 shadow-2xs hover:shadow-sm transition-shadow"
+                >
+                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#EFE9DC] font-serif text-xs font-bold text-[#223826] tabular-nums">
+                    {pillar.num}
                   </span>
-                  <h3 className="font-serif text-sm font-bold text-[#21130D]">
+                  <h3 className="font-serif text-sm font-bold text-[#1D241E]">
                     {pillar.title}
                   </h3>
-                  <p className="text-stone-600 text-xs leading-relaxed">
+                  <p className="text-[#686459] text-xs leading-relaxed">
                     {pillar.desc}
                   </p>
                 </div>
