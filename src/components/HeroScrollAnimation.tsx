@@ -13,10 +13,10 @@ interface Chapter {
 }
 
 const CHAPTERS: Chapter[] = [
-  { id: 'origin', label: '1. The Origin', startProgress: 0.0, endProgress: 0.22, frame: 1 },
-  { id: 'grind', label: '2. The Grind', startProgress: 0.26, endProgress: 0.48, frame: 60 },
-  { id: 'pour', label: '3. The Infusion', startProgress: 0.52, endProgress: 0.75, frame: 120 },
-  { id: 'cup', label: '4. The Cup', startProgress: 0.78, endProgress: 1.0, frame: 180 },
+  { id: 'origin', label: 'Beans', startProgress: 0.0, endProgress: 0.22, frame: 1 },
+  { id: 'grind', label: 'Grind', startProgress: 0.26, endProgress: 0.48, frame: 60 },
+  { id: 'pour', label: 'Brew', startProgress: 0.52, endProgress: 0.75, frame: 120 },
+  { id: 'cup', label: 'Cup', startProgress: 0.78, endProgress: 1.0, frame: 180 },
 ];
 
 export function HeroScrollAnimation() {
@@ -338,22 +338,20 @@ export function HeroScrollAnimation() {
         <div className="absolute inset-0 pointer-events-none z-10 bg-radial-[at_50%_50%] from-transparent via-[#1A0E0A]/40 to-[#1A0E0A]/85" />
         <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-[#1A0E0A]/80 via-transparent to-[#1A0E0A]/90" />
 
-        {/* Top Header Information & Interactive Chapter Bar */}
+        {/* Top Header Information & Chapter Bar */}
         <div className="relative z-20 pt-24 sm:pt-28 px-6 sm:px-12 max-w-7xl mx-auto w-full">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-4 backdrop-blur-xs">
-            {/* Location & Roastery Kicker */}
-            <div className="flex items-center gap-2 text-[11px] sm:text-xs uppercase tracking-widest text-[#E07D5A] font-medium">
-              <span className="flex items-center gap-1.5 font-semibold text-white">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3 backdrop-blur-xs">
+            {/* Location Tag */}
+            <div className="flex items-center gap-2 text-xs text-white/80 font-medium">
+              <span className="flex items-center gap-1.5 text-white">
                 <MapPin className="w-3.5 h-3.5 text-[#E07D5A]" />
-                Jubilee Hills, Hyderabad
+                {siteConfig.location.shortLabel}
               </span>
               <span className="text-white/30">•</span>
-              <span className="text-white/80">Artisanal Specialty Roastery</span>
-              <span className="text-white/30 hidden sm:inline">•</span>
-              <span className="text-white/60 hidden sm:inline">Est. {siteConfig.establishedYear}</span>
+              <span className="text-white/70">Specialty Coffee & Bakery</span>
             </div>
 
-            {/* Scrubber Chapters Quick Jump */}
+            {/* Chapters Quick Jump */}
             <div className="flex items-center gap-1.5 sm:gap-2">
               {CHAPTERS.map((ch) => {
                 const isActive = progress >= ch.startProgress && progress <= ch.endProgress;
@@ -361,9 +359,9 @@ export function HeroScrollAnimation() {
                   <button
                     key={ch.id}
                     onClick={() => scrollToChapter(ch)}
-                    className={`px-2.5 py-1 text-[10px] sm:text-xs rounded-full font-medium transition-all duration-300 ${
+                    className={`px-3 py-1 text-xs rounded-full font-medium transition-all duration-300 ${
                       isActive
-                        ? 'bg-[#BC5A36] text-white shadow-md shadow-[#BC5A36]/30 font-semibold scale-105'
+                        ? 'bg-[#BC5A36] text-white shadow-md shadow-[#BC5A36]/30 font-semibold'
                         : 'bg-white/10 text-white/70 hover:bg-white/20 hover:text-white'
                     }`}
                   >
@@ -378,39 +376,39 @@ export function HeroScrollAnimation() {
         {/* Middle Scrollytelling Narrative Centerpiece */}
         <div className="relative z-20 flex-1 max-w-7xl mx-auto px-6 sm:px-12 w-full flex items-center justify-start pointer-events-none">
           
-          {/* ================= PHASE 1: THE ORIGIN (0% - 22%) ================= */}
+          {/* ================= PHASE 1: BEANS (0% - 22%) ================= */}
           <div
             style={getPhaseStyles(0.0, 0.22, progress)}
             className="transition-all duration-300 max-w-2xl py-4"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#BC5A36]/20 border border-[#BC5A36]/40 text-[#E07D5A] text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Stage 01 • The Handpicked Harvest</span>
+              <span>Specialty Coffee</span>
             </div>
 
-            <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-6 text-balance drop-shadow-md">
-              Where every <span className="italic font-normal text-[#E07D5A]">pour</span> tells a deliberate story.
+            <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] mb-4 text-balance drop-shadow-md">
+              Crafted with care, <span className="italic font-normal text-[#E07D5A]">poured</span> with passion.
             </h1>
 
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mb-8 drop-shadow-sm font-light">
-              Single-origin shade-grown beans sourced from 1800m heritage estates in Chikmagalur. Roasted in micro-batches twice weekly for peak aromatic clarity.
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-xl mb-7 drop-shadow-sm font-light">
+              Single-origin coffees and freshly baked pastries, served daily in {siteConfig.location.area}.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pointer-events-auto">
+            <div className="flex flex-wrap items-center gap-3.5 pointer-events-auto">
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#BC5A36] hover:bg-[#9E4524] rounded-xs transition-all duration-200 shadow-lg shadow-[#BC5A36]/25"
+                className="inline-flex items-center justify-center px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#BC5A36] hover:bg-[#9E4524] rounded-xs transition-all duration-200 shadow-lg shadow-[#BC5A36]/25"
               >
-                Explore Seasonal Menu
+                View Menu
               </a>
 
               <a
                 href={siteConfig.contact.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xs backdrop-blur-md transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xs backdrop-blur-md transition-colors duration-200"
               >
-                <span>Get Directions</span>
+                <span>Find Us</span>
                 <ArrowUpRight className="w-4 h-4 text-[#E07D5A]" />
               </a>
 
@@ -418,11 +416,11 @@ export function HeroScrollAnimation() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/80 hover:text-white py-3.5 px-3 transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-white/80 hover:text-white py-3 px-2 transition-colors"
                 title="Direct WhatsApp Chat"
               >
                 <MessageSquare className="w-4 h-4 text-[#25D366]" />
-                <span>WhatsApp Desk</span>
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
@@ -433,64 +431,34 @@ export function HeroScrollAnimation() {
             className="transition-all duration-300 max-w-xl py-4 absolute"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C88D4A]/25 border border-[#C88D4A]/40 text-[#F5C27C] text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
-              <span>Stage 02 • Burr Dialing</span>
+              <span>Fresh Grind</span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5 drop-shadow-md">
-              Cracked with intention, <span className="italic font-normal text-[#F5C27C]">ground</span> for sweetness.
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-4 drop-shadow-md">
+              Ground fresh for <span className="italic font-normal text-[#F5C27C]">every cup</span>.
             </h2>
 
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg mb-6 drop-shadow-sm font-light">
-              Milled to precise sub-millimeter uniformity moments before brewing. Releasing trapped aromatic notes of wild jasmine, stone fruit, and dark cacao.
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg drop-shadow-sm font-light">
+              Milled moments before brewing to preserve each bean's delicate aroma and sweetness.
             </p>
-
-            <div className="grid grid-cols-3 gap-3 bg-black/40 backdrop-blur-md p-4 rounded-sm border border-white/10 pointer-events-auto">
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Burr Spec</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-[#F5C27C]">83mm Flat</div>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Uniformity</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-white">98.4%</div>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Dose</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-white">19.5g</div>
-              </div>
-            </div>
           </div>
 
-          {/* ================= PHASE 3: THE INFUSION & POUR (52% - 75%) ================= */}
+          {/* ================= PHASE 3: THE BREW (52% - 75%) ================= */}
           <div
             style={getPhaseStyles(0.52, 0.75, progress)}
             className="transition-all duration-300 max-w-xl py-4 absolute"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#BC5A36]/25 border border-[#BC5A36]/40 text-[#E07D5A] text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
-              <span>Stage 03 • 9-Bar Extraction</span>
+              <span>The Brew</span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5 drop-shadow-md">
-              Silky micro-foam marries <span className="italic font-normal text-[#E07D5A]">dense crema</span>.
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-4 drop-shadow-md">
+              Rich espresso, <span className="italic font-normal text-[#E07D5A]">silky milk</span>.
             </h2>
 
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg mb-6 drop-shadow-sm font-light">
-              Steamed to 62°C to convert natural sugars into silky sweetness. Cut precisely into double-shot espresso for seamless caramel harmony.
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg drop-shadow-sm font-light">
+              Balanced espresso paired with velvety micro-foam for a smooth, comforting finish.
             </p>
-
-            <div className="grid grid-cols-3 gap-3 bg-black/40 backdrop-blur-md p-4 rounded-sm border border-white/10 pointer-events-auto">
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Extraction</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-[#E07D5A]">28 Sec</div>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Steam Temp</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-white">62°C</div>
-              </div>
-              <div>
-                <div className="text-[10px] uppercase tracking-wider text-white/60">Profile</div>
-                <div className="font-serif text-base sm:text-lg font-bold text-white">Sweet Silk</div>
-              </div>
-            </div>
           </div>
 
           {/* ================= PHASE 4: THE COMPLETED CUP (78% - 100%) ================= */}
@@ -499,49 +467,43 @@ export function HeroScrollAnimation() {
             className="transition-all duration-300 max-w-2xl py-4 absolute"
           >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#C88D4A]/25 border border-[#C88D4A]/40 text-[#F5C27C] text-xs font-semibold uppercase tracking-wider mb-4 backdrop-blur-md">
-              <span>Stage 04 • Ready on the Bar</span>
+              <span>Ready to Enjoy</span>
             </div>
 
-            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-5 drop-shadow-md">
-              Your intentional pause, <span className="italic font-normal text-[#F5C27C]">served</span>.
+            <h2 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-4 drop-shadow-md">
+              Your daily coffee, <span className="italic font-normal text-[#F5C27C]">perfected</span>.
             </h2>
 
-            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg mb-8 drop-shadow-sm font-light">
-              From Indian shade-grown estates straight to your table in Jubilee Hills. Paired with house-laminated sourdough pastries fresh from our deck ovens.
+            <p className="text-base sm:text-lg text-white/90 leading-relaxed max-w-lg mb-7 drop-shadow-sm font-light">
+              Pair your favorite brew with fresh croissants and sourdough baked in-house every morning.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4 pointer-events-auto mb-6">
+            <div className="flex flex-wrap items-center gap-3.5 pointer-events-auto mb-6">
               <a
                 href="#menu"
-                className="inline-flex items-center justify-center px-7 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#BC5A36] hover:bg-[#9E4524] rounded-xs transition-all duration-200 shadow-lg shadow-[#BC5A36]/25"
+                className="inline-flex items-center justify-center px-6 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-[#BC5A36] hover:bg-[#9E4524] rounded-xs transition-all duration-200 shadow-lg shadow-[#BC5A36]/25"
               >
-                Order Today's Special
+                View Menu
               </a>
 
               <a
                 href={siteConfig.contact.directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xs backdrop-blur-md transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider text-white bg-white/10 hover:bg-white/20 border border-white/20 rounded-xs backdrop-blur-md transition-colors duration-200"
               >
-                <span>Visit Us Today</span>
+                <span>Visit Us</span>
                 <ArrowUpRight className="w-4 h-4 text-[#F5C27C]" />
               </a>
             </div>
 
-            {/* Quick Stat Bar */}
-            <div className="flex flex-wrap items-center gap-6 pt-4 border-t border-white/10 text-xs text-white/70">
-              <div>
-                <span className="font-bold text-white">4.9 ★</span> Rating (620+ Reviews)
-              </div>
+            {/* Quick Info */}
+            <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-white/10 text-xs text-white/70">
+              <span className="text-white font-medium">4.9 ★ Rating</span>
               <span className="text-white/30">•</span>
-              <div>
-                <span className="font-bold text-white">Fresh Pastries</span> Every 4 Hours
-              </div>
+              <span>Open Daily: 8:00 AM – 9:30 PM</span>
               <span className="text-white/30">•</span>
-              <div>
-                <span className="font-bold text-white">Open:</span> 8:00 AM – 9:30 PM
-              </div>
+              <span>{siteConfig.location.area}</span>
             </div>
           </div>
         </div>

@@ -62,7 +62,7 @@ export function GallerySection() {
               Atmosphere & Space
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21130D]">
-              Moments at The Daily Grind.
+              Moments at {siteConfig.name}.
             </h2>
             <p className="text-stone-600 text-sm sm:text-base mt-2 max-w-lg">
               Designed with warm terracotta textures, acoustic damping for quiet conversation, and sunlight that moves across oak tables.

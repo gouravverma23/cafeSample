@@ -1,6 +1,16 @@
+import { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import { ImageWithFallback } from './ImageWithFallback';
+import { siteConfig } from '../config/site';
 
 export function StorySection() {
+  const imageContainerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: imageContainerRef,
+    offset: ['start end', 'end start'],
+  });
+  const imageY = useTransform(scrollYProgress, [0, 1], ['-16%', '16%']);
+
   const pillars = [
     { num: '01', title: 'Estate Direct Trade', desc: 'Sourced from multi-generational shade-grown lots in Chikmagalur.' },
     { num: '02', title: 'Weekly Micro-Roasts', desc: 'Crafted in small batches to preserve floral brightness and natural sweetness.' },
@@ -13,14 +23,22 @@ export function StorySection() {
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Visual Documentary */}
           <div className="lg:col-span-5 relative">
-            <div className="relative aspect-[4/5] rounded-xs overflow-hidden shadow-lg bg-stone-100">
-              <ImageWithFallback
-                src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=1000"
-                alt="Barista brewing manual V60 pour over"
-                fallbackTitle="Barista Craft"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#21130D]/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
+            <div
+              ref={imageContainerRef}
+              className="relative aspect-[4/5] rounded-xs overflow-hidden shadow-lg bg-stone-100"
+            >
+              <motion.div
+                style={{ y: imageY }}
+                className="absolute inset-x-0 -top-[25%] h-[150%] will-change-transform"
+              >
+                <ImageWithFallback
+                  src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&q=80&w=1000"
+                  alt="Barista brewing manual V60 pour over"
+                  fallbackTitle="Barista Craft"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
+              <div className="absolute inset-0 z-10 bg-gradient-to-t from-[#21130D]/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
                 <span className="text-[11px] uppercase tracking-widest text-[#E07D5A] font-semibold">
                   The Roaster's Craft
                 </span>
@@ -42,7 +60,7 @@ export function StorySection() {
             </h2>
 
             <p className="text-stone-700 text-sm sm:text-base leading-relaxed mb-8 max-w-xl">
-              The Daily Grind was conceived as an antidote to rush. We celebrate single-origin Indian Arabica, precision water chemistry, and the quiet ritual of slowing down.
+              {siteConfig.name} was conceived as an antidote to rush. We celebrate single-origin Indian Arabica, precision water chemistry, and the quiet ritual of slowing down.
             </p>
 
             {/* 3 Concise Pillars */}

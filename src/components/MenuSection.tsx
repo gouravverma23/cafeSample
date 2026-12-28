@@ -15,7 +15,7 @@ export function MenuSection() {
   }, [activeCategory]);
 
   const handleWhatsAppOrder = (item: MenuItem) => {
-    const text = `Hello The Daily Grind! I'd like to order / ask about the *${item.name}* (₹${item.price}).`;
+    const text = `Hello ${siteConfig.name}! I'd like to order / ask about the *${item.name}* (₹${item.price}).`;
     const url = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };

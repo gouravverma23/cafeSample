@@ -11,7 +11,7 @@ export function LocationContactSection() {
 
   const handleQuickInquiry = (e: React.FormEvent) => {
     e.preventDefault();
-    const text = `Hi The Daily Grind! Table / Visit inquiry from *${inquiryName || 'Guest'}* for *${inquiryGuests} guests* on *${inquiryDate || 'Today'}*. Note: ${inquiryNote || 'None'}`;
+    const text = `Hi ${siteConfig.name}! Table / Visit inquiry from *${inquiryName || 'Guest'}* for *${inquiryGuests} guests* on *${inquiryDate || 'Today'}*. Note: ${inquiryNote || 'None'}`;
     const url = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsSubmitted(true);
@@ -29,7 +29,7 @@ export function LocationContactSection() {
             Pull up a chair. Stay a while.
           </h2>
           <p className="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
-            Located in the serene leafy bylanes of Jubilee Hills with valet parking and dedicated outdoor seating.
+            {siteConfig.location.description}
           </p>
         </div>
 
@@ -224,7 +224,7 @@ export function LocationContactSection() {
             <div className="bg-[#ECE5DC] p-2 rounded-xs border border-stone-300/80 shadow-md">
               <div className="relative w-full h-[460px] rounded-xs overflow-hidden bg-stone-200">
                 <iframe
-                  title="The Daily Grind Google Map Location"
+                  title={`${siteConfig.name} Google Map Location`}
                   src={siteConfig.contact.googleMapsEmbed}
                   width="100%"
                   height="100%"
@@ -238,7 +238,7 @@ export function LocationContactSection() {
             </div>
 
             <div className="mt-4 flex items-center justify-between text-xs text-stone-500 px-1">
-              <span>GPS: 17.4360° N, 78.4045° E (Jubilee Hills, Hyderabad)</span>
+              <span>GPS: {siteConfig.location.gps} ({siteConfig.location.shortLabel})</span>
               <a
                 href={siteConfig.contact.directionsUrl}
                 target="_blank"

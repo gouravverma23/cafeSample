@@ -1,3 +1,5 @@
+import { cafeInfo } from '../data/cafeInfo';
+
 export interface MenuItem {
   id: string;
   name: string;
@@ -30,33 +32,22 @@ export interface GalleryItem {
 }
 
 export const siteConfig = {
-  name: "The Daily Grind",
-  tagline: "Artisanal Coffee & Slow Living",
-  subheading: "Single-origin beans, house-laminated viennoiserie, and an intentional pause in the rhythm of your day.",
-  establishedYear: 2021,
-  
+  name: cafeInfo.name,
+  tagline: cafeInfo.tagline,
+  subheading: cafeInfo.subheading,
+  establishedYear: cafeInfo.establishedYear,
+  location: cafeInfo.location,
+
   contact: {
-    phone: "+91 98765 43210",
-    phoneDisplay: "+91 98765 43210",
-    email: "concierge@thedailygrind.cafe",
-    address: "Plot 42, Road No. 36, Jubilee Hills, Hyderabad, Telangana 500033",
-    directionsUrl: "https://maps.google.com/?q=Jubilee+Hills+Hyderabad",
-    googleMapsEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.495080970034!2d78.40456107579169!3d17.436028001397858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb96b42b936d59%3A0x6b77202ee19a27b8!2sRoad%20No.%2036%2C%20Jubilee%20Hills%2C%20Hyderabad!5e0!3m2!1sen!2sin!4v1718000000000!5m2!1sen!2sin",
-    whatsappNumber: "919876543210",
-    whatsappPrefilledMessage: "Hello The Daily Grind! I'd like to ask about today's roast / reserve a table.",
+    ...cafeInfo.contact,
+    address: cafeInfo.location.address,
+    directionsUrl: cafeInfo.location.directionsUrl,
+    googleMapsEmbed: cafeInfo.location.googleMapsEmbed,
   },
 
-  socials: {
-    instagram: "https://instagram.com/thedailygrind",
-    instagramHandle: "@thedailygrind.cafe",
-    facebook: "https://facebook.com/thedailygrind",
-    googleReview: "https://search.google.com/local/writereview?placeid=ChIJW22T-7WWyzsRuCeazz4gd2s",
-  },
+  socials: cafeInfo.socials,
 
-  hours: [
-    { days: "Monday – Friday", hours: "08:00 AM – 09:30 PM", note: "Espresso Bar & Bakery open early" },
-    { days: "Saturday & Sunday", hours: "08:30 AM – 10:30 PM", note: "Weekend Tasting Flight available" },
-  ],
+  hours: cafeInfo.hours,
 
   stats: [
     { value: "100%", label: "Direct-Trade Indian Arabica" },
