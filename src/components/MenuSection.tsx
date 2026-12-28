@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
 import {
   Check,
   Sparkles,
@@ -16,6 +17,133 @@ import { useCart } from '../context/CartContext';
 
 interface MenuSectionProps {
   onOpenFullMenu: () => void;
+}
+
+interface ParallaxProductCardProps {
+  item: MenuItem;
+  containerRef: React.RefObject<HTMLDivElement | null>;
+  qty: number;
+  onAdd: () => void;
+  onDecrease: () => void;
+  onDetails: () => void;
+}
+
+function ParallaxProductCard({
+  item,
+  containerRef,
+  qty,
+  onAdd,
+  onDecrease,
+  onDetails,
+}: ParallaxProductCardProps) {
+  const cardRef = useRef<HTMLElement>(null);
+
+  // Horizontal parallax: image glides smoothly inside its rounded frame as the card crosses the horizontal viewport
+  const { scrollXProgress } = useScroll({
+    container: containerRef,
+    target: cardRef,
+    axis: 'x',
+    offset: ['start end', 'end start'],
+  });
+  const imageX = useTransform(scrollXProgress, [0, 1], ['-18%', '18%']);
+
+  return (
+    <article
+      ref={cardRef}
+      className="snap-start shrink-0 w-[270px] sm:w-[295px] group bg-[#FFFDF9] border border-[#E6DEC8] rounded-3xl p-4 flex flex-col hover:border-[#223826]/30 hover:shadow-md transition-all duration-300"
+    >
+      {/* Product Imagery with Horizontal Parallax */}
+      <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFE9DC] mb-4">
+        <motion.div
+          style={{ x: imageX }}
+          className="absolute inset-y-0 -left-[30%] w-[160%] will-change-transform"
+        >
+          <ImageWithFallback
+            src={item.image}
+            alt={item.name}
+            fallbackTitle={item.name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        </motion.div>
+        {item.isSignature && (
+          <div className="absolute top-2.5 left-2.5 z-10 bg-[#223826]/90 backdrop-blur-xs text-[#F6F1E7] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
+            <Sparkles className="w-3 h-3 text-[#E5B778]" />
+            <span>Signature</span>
+          </div>
+        )}
+      </div>
+
+      {/* Card Body */}
+      <div className="px-1 flex flex-col flex-1">
+        <div className="flex items-center gap-1.5 text-[11px] text-[#686459] mb-1">
+          <span className="font-semibold text-[#C68E47]">{item.category}</span>
+          {item.dietary && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{item.dietary}</span>
+            </>
+          )}
+        </div>
+
+        <div className="flex items-baseline justify-between gap-2 mb-1.5">
+          <h3 className="font-serif text-lg font-bold text-[#1D241E] group-hover:text-[#223826] transition-colors line-clamp-1">
+            {item.name}
+          </h3>
+          <span className="font-serif text-base font-bold text-[#223826] tabular-nums whitespace-nowrap shrink-0">
+            ₹{item.price}
+          </span>
+        </div>
+
+        <p className="text-[#686459] text-xs leading-relaxed mb-4 flex-1 line-clamp-2">
+          {item.description}
+        </p>
+
+        {/* Bottom Cart Action */}
+        <div className="pt-3 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onDetails}
+            className="text-xs font-semibold text-[#686459] hover:text-[#223826] transition-colors"
+          >
+            Details
+          </button>
+
+          {qty > 0 ? (
+            <div className="inline-flex items-center bg-[#223826] text-white rounded-full overflow-hidden">
+              <button
+                type="button"
+                onClick={onDecrease}
+                aria-label={`Decrease quantity of ${item.name}`}
+                className="w-7 h-7 flex items-center justify-center hover:bg-[#18291B] transition-colors"
+              >
+                <Minus className="w-3 h-3" />
+              </button>
+              <span className="w-6 text-center text-xs font-semibold tabular-nums">
+                {qty}
+              </span>
+              <button
+                type="button"
+                onClick={onAdd}
+                aria-label={`Increase quantity of ${item.name}`}
+                className="w-7 h-7 flex items-center justify-center hover:bg-[#18291B] transition-colors"
+              >
+                <Plus className="w-3 h-3" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onAdd}
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#223826] hover:bg-[#18291B] rounded-full transition-colors"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Add</span>
+            </button>
+          )}
+        </div>
+      </div>
+    </article>
+  );
 }
 
 export function MenuSection({ onOpenFullMenu }: MenuSectionProps) {
@@ -42,7 +170,7 @@ export function MenuSection({ onOpenFullMenu }: MenuSectionProps) {
   return (
     <section
       id="menu"
-      className="py-16 md:py-24 bg-[#EFE9DC]/65 border-t border-b border-[#E6DEC8]"
+      className="py-16 md:py-24 bg-[#EFE9DC]/65 border-t border-b border-[#E6DEC8] overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Header Row */}
@@ -99,96 +227,15 @@ export function MenuSection({ onOpenFullMenu }: MenuSectionProps) {
           {featuredItems.map((item) => {
             const qty = getItemQuantity(item.id);
             return (
-              <article
+              <ParallaxProductCard
                 key={item.id}
-                className="snap-start shrink-0 w-[270px] sm:w-[295px] group bg-[#FFFDF9] border border-[#E6DEC8] rounded-3xl p-4 flex flex-col hover:border-[#223826]/30 hover:shadow-md transition-all duration-300"
-              >
-                {/* Product Imagery */}
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFE9DC] mb-4">
-                  <ImageWithFallback
-                    src={item.image}
-                    alt={item.name}
-                    fallbackTitle={item.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                  {item.isSignature && (
-                    <div className="absolute top-2.5 left-2.5 bg-[#223826]/90 backdrop-blur-xs text-[#F6F1E7] text-[10px] font-semibold tracking-wider uppercase px-2.5 py-1 rounded-full flex items-center gap-1">
-                      <Sparkles className="w-3 h-3 text-[#E5B778]" />
-                      <span>Signature</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Card Body */}
-                <div className="px-1 flex flex-col flex-1">
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#686459] mb-1">
-                    <span className="font-semibold text-[#C68E47]">{item.category}</span>
-                    {item.dietary && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span>{item.dietary}</span>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="flex items-baseline justify-between gap-2 mb-1.5">
-                    <h3 className="font-serif text-lg font-bold text-[#1D241E] group-hover:text-[#223826] transition-colors line-clamp-1">
-                      {item.name}
-                    </h3>
-                    <span className="font-serif text-base font-bold text-[#223826] tabular-nums whitespace-nowrap shrink-0">
-                      ₹{item.price}
-                    </span>
-                  </div>
-
-                  <p className="text-[#686459] text-xs leading-relaxed mb-4 flex-1 line-clamp-2">
-                    {item.description}
-                  </p>
-
-                  {/* Bottom Cart Action */}
-                  <div className="pt-3 border-t border-[#EFE9DC] flex items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedItem(item)}
-                      className="text-xs font-semibold text-[#686459] hover:text-[#223826] transition-colors"
-                    >
-                      Details
-                    </button>
-
-                    {qty > 0 ? (
-                      <div className="inline-flex items-center bg-[#223826] text-white rounded-full overflow-hidden">
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(item.id, qty - 1)}
-                          aria-label={`Decrease quantity of ${item.name}`}
-                          className="w-7 h-7 flex items-center justify-center hover:bg-[#18291B] transition-colors"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="w-6 text-center text-xs font-semibold tabular-nums">
-                          {qty}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => addItem(item)}
-                          aria-label={`Increase quantity of ${item.name}`}
-                          className="w-7 h-7 flex items-center justify-center hover:bg-[#18291B] transition-colors"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => addItem(item)}
-                        className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#223826] hover:bg-[#18291B] rounded-full transition-colors"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
+                item={item}
+                containerRef={scrollRef}
+                qty={qty}
+                onAdd={() => addItem(item)}
+                onDecrease={() => updateQuantity(item.id, qty - 1)}
+                onDetails={() => setSelectedItem(item)}
+              />
             );
           })}
 
