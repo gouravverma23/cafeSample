@@ -156,20 +156,30 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
         offset = modulo(offset + half, count) - half;
 
         const edge = Math.min(Math.abs(offset) / Math.max(half, 1), 1);
-        const opacity = 1 - smoothstep(fadeStart, 1, edge);
+        const edgeOpacity = 1 - smoothstep(fadeStart, 1, edge);
         const focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
-        const scale = (1 + (centerScale - 1) * focus) * fit;
+        const scale = (0.94 + (centerScale - 0.94) * focus) * fit;
         const angle = offset * (360 / turnSize) + rotation;
         const angleRadians = (angle * Math.PI) / 180;
         const x = Math.sin(angleRadians) * responsiveRadius;
         const z = Math.cos(angleRadians) * responsiveRadius;
-        const depthScale = clamp(perspective / Math.max(perspective - z, 1), 0.72, 1.45);
+        const depthScale = clamp(perspective / Math.max(perspective - z, 1), 0.72, 1.32);
         const visualScale = scale * depthScale;
         const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
-        const blur = edgeBlur * smoothstep(0.35, 1, edge);
+
+        // Subtle depth-based recession so rear cards sit cleanly behind front hero cards
+        const depthOpacity = 0.52 + 0.48 * depth;
+        const opacity = edgeOpacity * depthOpacity;
+        const brightness = 0.78 + 0.22 * depth;
+        const depthBlur = (1 - depth) * 1.4;
+        const blur = Math.max(depthBlur, edgeBlur * smoothstep(0.35, 1, edge));
+
         card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale})`;
         card.style.opacity = opacity.toFixed(3);
-        card.style.filter = blur > 0.01 ? `blur(${blur.toFixed(2)}px)` : 'none';
+        card.style.filter =
+          blur > 0.05
+            ? `blur(${blur.toFixed(2)}px) brightness(${brightness.toFixed(2)})`
+            : `brightness(${brightness.toFixed(2)})`;
         card.style.zIndex = String(Math.round(depth * 100000) + index);
         card.style.pointerEvents = opacity > 0.25 ? 'auto' : 'none';
       });

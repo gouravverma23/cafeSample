@@ -269,7 +269,7 @@ export function MenuSection({ onOpenFullMenu }: MenuSectionProps) {
             onClick={onOpenFullMenu}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#223826] hover:bg-[#18291B] text-white text-xs font-semibold uppercase tracking-wider transition-colors shadow-sm shrink-0"
           >
-            <span>View All Items & Search Menu</span>
+            <span>View All Items</span>
             <ArrowRight className="w-4 h-4 text-[#E5B778]" />
           </button>
         </div>

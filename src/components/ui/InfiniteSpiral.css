@@ -23,20 +23,19 @@
   width: var(--infinite-spiral-card-width);
   height: var(--infinite-spiral-card-height);
   overflow: hidden;
-  border: 2px solid rgba(255, 255, 255, 0.95);
+  border: 0;
   border-radius: var(--infinite-spiral-card-radius);
-  background: #FDFBF7;
-  box-shadow: 0 16px 32px -4px rgba(33, 19, 13, 0.18), 0 4px 12px rgba(33, 19, 13, 0.08);
+  background: #1D241E;
+  box-shadow: 0 24px 48px -12px rgba(29, 36, 30, 0.34), 0 6px 16px -4px rgba(29, 36, 30, 0.14);
   transform-style: preserve-3d;
   backface-visibility: hidden;
   will-change: transform, opacity, filter;
   text-decoration: none;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: box-shadow 0.3s ease;
 }
 
 .infinite-spiral__item:hover {
-  border-color: #BC5A36;
-  box-shadow: 0 22px 42px -4px rgba(188, 90, 54, 0.32), 0 6px 16px rgba(33, 19, 13, 0.12);
+  box-shadow: 0 30px 60px -10px rgba(34, 56, 38, 0.42), 0 10px 24px -4px rgba(29, 36, 30, 0.18);
 }
 
 .infinite-spiral__image {

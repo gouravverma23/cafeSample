@@ -131,21 +131,22 @@ export function GallerySection() {
               </button>
             </div>
 
-            <div className="h-[520px] sm:h-[620px] relative w-full overflow-hidden">
+            <div className="h-[560px] sm:h-[680px] relative w-full overflow-hidden rounded-3xl [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]">
               <InfiniteSpiral
                 items={spiralItems}
                 animationMode="auto"
-                speed={0.45}
-                radius={200}
-                cardWidth={140}
-                cardHeight={140}
-                verticalSpacing={68}
-                perspective={1000}
-                cardRadius={14}
-                centerScale={1.25}
-                edgeBlur={3}
-                cardsPerTurn={7}
-                pauseOnHover={false}
+                speed={0.35}
+                radius={220}
+                cardWidth={155}
+                cardHeight={155}
+                verticalSpacing={92}
+                perspective={1100}
+                cardRadius={18}
+                centerScale={1.16}
+                edgeFade={0.44}
+                edgeBlur={4}
+                cardsPerTurn={6}
+                pauseOnHover={true}
               />
             </div>
           </div>
