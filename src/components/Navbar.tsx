@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, ShoppingBag } from 'lucide-react';
 import { siteConfig } from '../config/site';
+import { useCart } from '../context/CartContext';
 
 export function Navbar() {
+  const { totalItems, openCart } = useCart();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isOverDarkHero, setIsOverDarkHero] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -81,7 +83,25 @@ export function Navbar() {
         </nav>
 
         {/* Zone 3: Primary Action */}
-        <div className="hidden sm:flex items-center gap-4 shrink-0">
+        <div className="hidden sm:flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`Open cart (${totalItems} items)`}
+            className={`relative inline-flex items-center gap-2 px-3.5 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-xs border transition-colors duration-200 whitespace-nowrap shrink-0 ${
+              isOverDarkHero
+                ? 'border-white/20 text-white hover:bg-white/10'
+                : 'border-[#21130D]/15 text-[#21130D] hover:bg-[#ECE5DC]'
+            }`}
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>Cart</span>
+            {totalItems > 0 && (
+              <span className="ml-0.5 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#BC5A36] text-white text-[10px] font-bold tabular-nums leading-none">
+                {totalItems}
+              </span>
+            )}
+          </button>
           <a
             href={siteConfig.contact.directionsUrl}
             target="_blank"
@@ -94,7 +114,20 @@ export function Navbar() {
         </div>
 
         {/* Mobile Hamburger Toggle */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={`Open cart (${totalItems} items)`}
+            className={`relative p-2 rounded-xs transition-colors ${hamburgerColorClass}`}
+          >
+            <ShoppingBag className="w-5 h-5" />
+            {totalItems > 0 && (
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-[#BC5A36] text-white text-[10px] font-bold tabular-nums leading-none">
+                {totalItems}
+              </span>
+            )}
+          </button>
           <a
             href={siteConfig.contact.directionsUrl}
             target="_blank"

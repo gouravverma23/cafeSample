@@ -1,11 +1,13 @@
 import { useState, useMemo } from 'react';
-import { MessageCircle, Check, Sparkles } from 'lucide-react';
+import { Check, Sparkles, Plus, Minus, ShoppingBag } from 'lucide-react';
 import { siteConfig, MenuItem } from '../config/site';
 import { ImageWithFallback } from './ImageWithFallback';
+import { useCart } from '../context/CartContext';
 
 export function MenuSection() {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [selectedItem, setSelectedItem] = useState<MenuItem | null>(null);
+  const { addItem, updateQuantity, getItemQuantity, openCart } = useCart();
 
   const filteredItems = useMemo(() => {
     if (activeCategory === 'All') {
@@ -13,12 +15,6 @@ export function MenuSection() {
     }
     return siteConfig.menu.filter((item) => item.category === activeCategory);
   }, [activeCategory]);
-
-  const handleWhatsAppOrder = (item: MenuItem) => {
-    const text = `Hello ${siteConfig.name}! I'd like to order / ask about the *${item.name}* (₹${item.price}).`;
-    const url = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
 
   return (
     <section id="menu" className="py-20 md:py-28 bg-[#F8F5EE] border-t border-b border-stone-200/70">
@@ -114,7 +110,7 @@ export function MenuSection() {
                   {item.description}
                 </p>
 
-                {/* Bottom Order Link */}
+                {/* Bottom Cart Action */}
                 <div className="pt-4 border-t border-stone-100 flex items-center justify-between">
                   <button
                     type="button"
@@ -123,14 +119,44 @@ export function MenuSection() {
                   >
                     View Details
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleWhatsAppOrder(item)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#21130D] bg-stone-100 hover:bg-[#BC5A36] hover:text-white rounded-xs transition-colors duration-200"
-                  >
-                    <MessageCircle className="w-3.5 h-3.5 text-[#25D366] group-hover:text-inherit" />
-                    <span>Order</span>
-                  </button>
+                  {(() => {
+                    const qty = getItemQuantity(item.id);
+                    if (qty > 0) {
+                      return (
+                        <div className="inline-flex items-center bg-[#21130D] text-white rounded-xs overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => updateQuantity(item.id, qty - 1)}
+                            aria-label={`Decrease quantity of ${item.name}`}
+                            className="w-7 h-7 flex items-center justify-center hover:bg-[#BC5A36] transition-colors"
+                          >
+                            <Minus className="w-3 h-3" />
+                          </button>
+                          <span className="w-7 text-center text-xs font-semibold tabular-nums">
+                            {qty}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => addItem(item)}
+                            aria-label={`Increase quantity of ${item.name}`}
+                            className="w-7 h-7 flex items-center justify-center hover:bg-[#BC5A36] transition-colors"
+                          >
+                            <Plus className="w-3 h-3" />
+                          </button>
+                        </div>
+                      );
+                    }
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => addItem(item)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#21130D] bg-stone-100 hover:bg-[#BC5A36] hover:text-white rounded-xs transition-colors duration-200"
+                      >
+                        <Plus className="w-3.5 h-3.5" />
+                        <span>Add to Cart</span>
+                      </button>
+                    );
+                  })()}
                 </div>
               </div>
             </article>
@@ -184,13 +210,18 @@ export function MenuSection() {
                 <button
                   type="button"
                   onClick={() => {
-                    handleWhatsAppOrder(selectedItem);
+                    addItem(selectedItem);
                     setSelectedItem(null);
+                    openCart();
                   }}
                   className="flex-1 py-3 px-4 bg-[#21130D] text-white text-xs font-semibold uppercase tracking-wider rounded-xs hover:bg-[#BC5A36] transition-colors flex items-center justify-center gap-2"
                 >
-                  <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Order this on WhatsApp</span>
+                  <ShoppingBag className="w-4 h-4 text-[#E07D5A]" />
+                  <span>
+                    {getItemQuantity(selectedItem.id) > 0
+                      ? `Add Another (${getItemQuantity(selectedItem.id)} in cart)`
+                      : 'Add to Cart'}
+                  </span>
                 </button>
                 <button
                   type="button"

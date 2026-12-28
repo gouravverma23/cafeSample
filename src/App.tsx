@@ -7,28 +7,35 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { LocationContactSection } from './components/LocationContactSection';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { CartProvider } from './context/CartContext';
+import { CartDrawer } from './components/CartDrawer';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#21130D] flex flex-col font-sans selection:bg-[#BC5A36] selection:text-white">
-      {/* Fixed Navigation */}
-      <Navbar />
+    <CartProvider>
+      <div className="min-h-screen bg-[#FDFBF7] text-[#21130D] flex flex-col font-sans selection:bg-[#BC5A36] selection:text-white">
+        {/* Fixed Navigation */}
+        <Navbar />
 
-      {/* Main Page Landmark */}
-      <main className="flex-1">
-        <Hero />
-        <MenuSection />
-        <StorySection />
-        <GallerySection />
-        <ReviewsSection />
-        <LocationContactSection />
-      </main>
+        {/* Main Page Landmark */}
+        <main className="flex-1">
+          <Hero />
+          <MenuSection />
+          <StorySection />
+          <GallerySection />
+          <ReviewsSection />
+          <LocationContactSection />
+        </main>
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer */}
+        <Footer />
 
-      {/* Floating Customer Desk */}
-      <FloatingWhatsApp />
-    </div>
+        {/* Cart Drawer */}
+        <CartDrawer />
+
+        {/* Floating Customer Desk */}
+        <FloatingWhatsApp />
+      </div>
+    </CartProvider>
   );
 }
