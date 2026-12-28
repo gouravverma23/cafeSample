@@ -322,24 +322,28 @@ export function HeroScrollAnimation() {
     <section
       id="hero"
       ref={containerRef}
-      className="relative w-full bg-[#1A0E0A] text-[#FDFBF7]"
-      style={{ height: '420vh' }}
+      className="relative w-full bg-[#1A0E0A] text-[#FDFBF7] h-[220vh] md:h-[420vh]"
     >
       {/* Sticky Fullscreen Viewport Canvas & Experience Layer */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between">
+      <div className="sticky top-0 h-[100dvh] md:h-screen w-full overflow-hidden flex flex-col justify-between">
         
-        {/* Background Fullscreen Canvas */}
-        <canvas
-          ref={canvasRef}
-          className="absolute inset-0 w-full h-full object-cover z-0"
-        />
+        {/* Background Canvas Stage: shorter 4:5 window on mobile so clip sides stay visible, fullscreen on desktop */}
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 aspect-[4/5] max-h-full w-full z-0 md:inset-0 md:top-0 md:translate-y-0 md:aspect-auto md:h-full">
+          <canvas
+            ref={canvasRef}
+            className="w-full h-full object-cover"
+          />
+          {/* Soft top/bottom fade to blend the mobile frame into the espresso background */}
+          <div className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#1A0E0A] to-transparent md:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#1A0E0A] to-transparent md:hidden" />
+        </div>
 
         {/* Cinematic Vignette & Ambient Radial Warm Lighting */}
         <div className="absolute inset-0 pointer-events-none z-10 bg-radial-[at_50%_50%] from-transparent via-[#1A0E0A]/40 to-[#1A0E0A]/85" />
         <div className="absolute inset-0 pointer-events-none z-10 bg-gradient-to-b from-[#1A0E0A]/80 via-transparent to-[#1A0E0A]/90" />
 
         {/* Top Header Information & Chapter Bar */}
-        <div className="relative z-20 pt-24 sm:pt-28 px-6 sm:px-12 max-w-7xl mx-auto w-full">
+        <div className="relative z-20 pt-20 sm:pt-28 px-4 sm:px-12 max-w-7xl mx-auto w-full">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3 backdrop-blur-xs">
             {/* Location Tag */}
             <div className="flex items-center gap-2 text-xs text-white/80 font-medium">
@@ -509,8 +513,8 @@ export function HeroScrollAnimation() {
         </div>
 
         {/* Bottom Control HUD & Progress Bar */}
-        <div className="relative z-20 pb-6 px-6 sm:px-12 max-w-7xl mx-auto w-full">
-          <div className="bg-[#1A0E0A]/70 backdrop-blur-md rounded-md p-3 sm:p-4 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="relative z-20 pb-3 sm:pb-6 px-4 sm:px-12 max-w-7xl mx-auto w-full">
+          <div className="bg-[#1A0E0A]/70 backdrop-blur-md rounded-md p-2.5 sm:p-4 border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-4">
             
             {/* Play/Scrub Controls */}
             <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
