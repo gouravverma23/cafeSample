@@ -131,7 +131,7 @@ export function GallerySection() {
               </button>
             </div>
 
-            <div className="h-[560px] sm:h-[680px] relative w-full overflow-hidden rounded-3xl [mask-image:linear-gradient(to_bottom,transparent,black_18%,black_82%,transparent)]">
+            <div className="h-[460px] sm:h-[680px] relative w-full overflow-hidden rounded-3xl [mask-image:linear-gradient(to_bottom,transparent,black_15%,black_85%,transparent)]">
               <InfiniteSpiral
                 items={spiralItems}
                 animationMode="auto"

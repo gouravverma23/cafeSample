@@ -128,11 +128,12 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
       previousTime = time;
 
       const autoEnabled = animationMode === 'auto' || animationMode === 'all';
-      const motionPaused = draggingRef.current || (pauseOnHover && hoveredRef.current);
+      const motionPaused = draggingRef.current;
+      const isSlowed = pauseOnHover && hoveredRef.current;
       const directionMultiplier = direction === 'down' ? -1 : 1;
       const desiredAutoSpeed =
         autoEnabled && visibleRef.current && !reducedMotion.matches && !motionPaused
-          ? speed * directionMultiplier
+          ? speed * directionMultiplier * (isSlowed ? 0.25 : 1)
           : 0;
       const speedBlend = 1 - Math.exp(-delta * 7);
       autoSpeedRef.current += (desiredAutoSpeed - autoSpeedRef.current) * speedBlend;
@@ -144,9 +145,11 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
       const count = normalizedItems.length;
       const half = count / 2;
       const width = Math.max(bounds.width, 1);
-      const height = Math.max(bounds.height, 1);
-      const fit = Math.min(1, width / (cardWidth * 2.8), height / (cardHeight * 2.35));
-      const responsiveRadius = Math.min(radius, Math.max(72, width * 0.36)) * fit;
+      // Keep the exact desktop helix proportions at every screen width by scaling all dimensions uniformly
+      const designWidth = (radius + cardWidth * 0.72) * 2;
+      const fit = Math.min(1, width / Math.max(designWidth, 1));
+      const responsiveRadius = radius * fit;
+      const effectiveVerticalSpacing = verticalSpacing * fit;
       const fadeStart = clamp(1 - edgeFade, 0, 0.98);
       const turnSize = Math.max(cardsPerTurn, 1);
 
@@ -174,7 +177,7 @@ export const InfiniteSpiral: React.FC<InfiniteSpiralProps> = ({
         const depthBlur = (1 - depth) * 1.4;
         const blur = Math.max(depthBlur, edgeBlur * smoothstep(0.35, 1, edge));
 
-        card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * verticalSpacing * fit}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale})`;
+        card.style.transform = `translate(-50%, -50%) translate3d(${x}px, ${offset * effectiveVerticalSpacing}px, 0) rotateZ(${cardTilt}deg) scale(${visualScale})`;
         card.style.opacity = opacity.toFixed(3);
         card.style.filter =
           blur > 0.05
